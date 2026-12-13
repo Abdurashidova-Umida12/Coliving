@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoLiving — talabalar uchun xonadosh va uy</title>
+<link rel="icon" href="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f3e1.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/cabinet.css">
+</head><body>
+
+<!-- ===== SARLAVHA ===== -->
+<header class="hd" id="hd"><div class="w hdi">
+  <a class="logo" href="#bosh"><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f3e1.svg" type="image/svg+xml" alt="" width="36" height="36">CoLiving</a>
+   <nav aria-label="Asosiy menyu">
+    <a href="#bosh" data-nav="bosh">Bosh sahifa</a>
+    <a href="#roommates" data-nav="roommates">Xonadoshlar</a>
+    <a href="#listings" data-nav="listings">Kvartiralar</a>
+    <a href="#kabinet" data-nav="kabinet">Kabinet</a>
+  </nav>
+  <div class="ra"><span id="authbox"></span></div>
+</div></header>
+<div id="banner" class="banner" hidden></div>
+
+<main>
+<!-- ===== 1. BOSH SAHIFA ===== -->
+<section id="view-home">
+  <div class="hero">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    <div class="w hg">
+      <div class="hl">
+        <span class="pill">Talabalar uchun platforma</span>
+        <h1>Uy emas, <em>mos odam</em> toping</h1>
+        <p class="lead">Uyqu vaqti, tozalik va o‘qish rejimingizga mos xonadoshni toping, birgalikda ijaraga oling va xarajatlarni teng bo‘ling.</p>
+        <div class="cta"><a class="btn pulse" href="#royxat">Bepul boshlash</a><a class="btn o" href="#kirish">Kirish</a></div>
+      </div>
+      <div class="hv">
+        <div class="card fl fx1"><div class="av">A</div><div><b>Aziza, 2-kurs</b><div class="mu sm">Erta turadi · Tartibli</div></div><span class="pct">92%</span></div>
+        <div class="card fl fx2"><div class="av b">B</div><div><b>Chilonzor, 2 xonali</b><div class="mu sm">Universitetgacha 12 daqiqa</div></div><span class="tag">Yangi</span></div>
+        <div class="card fl fx3"><div class="av c">M</div><div><b>Madina, 1-kurs</b><div class="mu sm">Jimlikni yaxshi ko‘radi</div></div><span class="pct">85%</span></div>
+      </div>
+    </div>
+    <div class="marq" aria-hidden="true"><div class="mt" id="marq"></div></div>
+  </div>
+
+  <div class="w sec"><div class="shd" data-reveal><span class="pill">Imkoniyatlar</span><h2>Xonadosh topish uchun kerak bo‘lgan hamma narsa</h2></div>
+    <div class="g3">
+      <div class="card ft" data-reveal style="--i:0"><span class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b>Moslik testi</b><p class="mu">Odatlar bo‘yicha xonadoshlar foizda saralanadi.</p></div>
+      <div class="card ft" data-reveal style="--i:1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><b>Xarita va filtr</b><p class="mu">Tuman, narx va xonadoshlar soni bo‘yicha qidiruv.</p></div>
+      <div class="card ft" data-reveal style="--i:2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Tasdiqlangan e’lonlar</b><p class="mu">Admin tekshirgan e’lonlar maxsus belgi bilan chiqadi.</p></div>
+      <div class="card ft" data-reveal style="--i:3"><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"/></svg></span><b>Rasm, sharh va reyting</b><p class="mu">Uy egasi rasm yuklaydi, talabalar baho qoldiradi.</p></div>
+      <div class="card ft" data-reveal style="--i:4"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><b>Jonli chat</b><p class="mu">Uy egasi bilan real vaqtda yozishing.</p></div>
+            <div class="card ft calc" data-reveal style="--i:5">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/></svg></span>
+        <b>Xarajat hisobi</b>
+        <div class="fcol" style="margin-top:8px;">
+          <label>Umumiy ijara <input id="cs" type="number" placeholder="Masalan: 3000000" min="0"></label>
+          <label>Kommunal (suv, gaz, yorug'lik) <input id="cu" type="number" placeholder="Masalan: 300000" min="0"></label>
+          <label>Necha kishi <input id="cn" type="number" value="2" min="1" max="10"></label>
+        </div>
+        <div id="cr" class="pct" style="font-size:20px; margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stp"><div class="w sec"><div class="shd" data-reveal><span class="pill">Qanday ishlaydi</span><h2>3 qadamda mos uy</h2></div>
+    <div class="g3">
+      <div class="card sp" data-reveal style="--i:0"><span class="num">1</span><b>Ro‘yxatdan o‘ting</b><p class="mu">Talaba yoki uy egasi rolini tanlang.</p></div>
+      <div class="card sp" data-reveal style="--i:1"><span class="num">2</span><b>Testni yeching</b><p class="mu">Odatlaringizni belgilang, mos odamlarni ko‘ring.</p></div>
+      <div class="card sp" data-reveal style="--i:2"><span class="num">3</span><b>Yozing va kelishing</b><p class="mu">Chatda uy egasi yoki xonadosh bilan bog‘laning.</p></div>
+    </div></div></div>
+
+  <div class="w sec"><div class="shd" data-reveal><span class="pill">Savollar</span><h2>Ko‘p so‘raladigan savollar</h2></div>
+    <div class="faq" data-reveal>
+      <details><summary>Ijara shartnomasini imzolashdan oldin nimalarga e'tibor berish kerak?</summary><p>Shartnomada ijara muddati, to'lov tartibi, kommunal to'lovlar kim to'lashi, mulkning holati va uni qaytarish shartlari aniq ko'rsatilishi kerak. Har doim yozma shartnoma tuzing va nusxasini o'zingizda saqlang.</p></details>
+      <details><summary>Xonadosh bilan qanday qoidalarni oldindan kelishish kerak?</summary><p>Tozalik jadvali, shovqin darajasi, mehmonlarni qabul qilish qoidalari, oziq-ovqat va umumiy xarajatlarni bo'lishish tartibini oldindan kelishib oling. Yaxshisi, bularni yozma ravishda qayd etib qo'ying.</p></details>
+      <details><summary>To'lovlarni qanday xavfsiz amalga oshirish mumkin?</summary><p>Naqd pul o'rniga bank o'tkazmasi yoki plastik karta orqali to'lov qilishni afzal ko'ring. Har bir to'lov uchun kvitansiya yoki chekni saqlab qo'ying.</p></details>
+      <details><summary>Firibgarlikdan qanday saqlanish mumkin?</summary><p>Uyni shaxsan borib ko'rmasdan va uy egasining hujjatlarini tekshirmasdan oldindan zakalat (avans) o'tkazmang. Platformadagi «✓ Tasdiqlangan» belgisi bor e'lonlar va profillarga ustunlik bering.</p></details>
+      <details><summary>Uyni ko‘rishga borganda nimalarni tekshirish kerak?</summary><p>Eshik qulflari, suv va gaz hisoblagichlari, isitish tizimi, Wi-Fi tezligi va maishiy texnika sozligini tekshiring. Talaba kabinetidagi «Tekshirish ro‘yxati» bo‘limidan foydalanishingiz mumkin.</p></details>
+    </div></div>
+
+  <div class="w"><div class="band" data-reveal><h2>Mos xonadoshingiz sizni kutmoqda</h2><a class="btn wh" href="#royxat">Hozir boshlash</a></div></div>
+</section>
+
+<!-- ===== 2. XONADOSHLAR SAHIFASI ===== -->
+<section id="view-roommates" class="w sec" hidden>
+  <div class="shd">
+    <span class="pill">Talabalar</span>
+    <h2>Mos xonadoshlar</h2>
+    <p class="mu">Turmush tarzi anketasiga ko'ra sizga eng mos keladigan talabalar.</p>
+  </div>
+  <div class="bar" style="margin-bottom: 18px;">
+    <label>Qidiruv<input id="rm-q" type="text" placeholder="Ism, universitet yoki odat"></label>
+    <label>Saralash<select id="rm-sort">
+      <option value="pct">Moslik foizi bo‘yicha</option>
+      <option value="verified">Tasdiqlanganlar avval</option>
+      <option value="name">Ism bo‘yicha (A–Z)</option>
+    </select></label>
+  </div>
+  <p id="rm-cnt" class="mu" aria-live="polite"></p>
+  <div id="rm-list" class="g3"></div>
+</section>
+
+<!-- ===== 3. KVARTIRALAR SAHIFASI ===== -->
+<section id="view-listings" class="w sec" hidden>
+  <div class="shd">
+    <span class="pill">E'lonlar</span>
+    <h2>Kvartiralar va xonalar</h2>
+    <p class="mu">Birgalikda ijaraga olish uchun mavjud uylar — tuman, byudjet va qulayliklar bo‘yicha saralang.</p>
+  </div>
+  <div class="bar" style="margin-bottom: 18px;">
+    <label>Tuman<select id="ls-d"></select></label>
+    <label>Maksimal narx (so‘m)<input id="ls-p" type="number" min="0" step="100000" placeholder="Cheklovsiz"></label>
+    <label>Xonalar<select id="ls-r">
+      <option value="">Barchasi</option>
+      <option value="1">1 xonali</option>
+      <option value="2">2 xonali</option>
+      <option value="3">3 xonali</option>
+      <option value="4">4+ xonali</option>
+    </select></label>
+    <label>Bo‘sh o‘rin<select id="ls-s">
+      <option value="0">Farqi yo‘q</option>
+      <option value="1">1 kishi</option>
+      <option value="2">2 kishi</option>
+      <option value="3">3+ kishi</option>
+    </select></label>
+    <label>Qulaylik / qidiruv<input id="ls-q" type="text" placeholder="Wi-Fi, kir yuvish..."></label>
+  </div>
+  <p id="ls-cnt" class="mu" aria-live="polite"></p>
+  <div id="ls-list" class="list"></div>
+</section>
+
+<!-- ===== 4. KIRISH ===== -->
+<section id="view-login" class="w sec" hidden>
+  <div class="authc card">
+    <aside class="ap"><b class="apt">Qaytganingiz bilan!</b><ul><li>Moslik testi</li><li>Xarita va filtr</li><li>Jonli chat</li></ul></aside>
+    <div class="af">
+      <h2>Kirish</h2>
+      <form id="login-form" class="fcol" novalidate>
+        <label>Email<input id="li-email" type="email" autocomplete="email" placeholder="ism@gmail.com"></label>
+        <label>Parol<span class="pw"><input id="li-pass" type="password" autocomplete="current-password"><button class="eye" type="button" data-eye="li-pass" aria-label="Parolni ko‘rsatish">Ko‘rish</button></span></label>
+        <div class="err" id="li-err" role="alert"></div>
+        <button class="btn" id="li-submit" type="submit">Kirish</button>
+        <div class="alt"><a href="#parol-tiklash">Parolni unutdingizmi?</a><span>Akkaunt yo‘qmi? <a href="#royxat">Ro‘yxatdan o‘ting</a></span></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. RO‘YXATDAN O‘TISH ===== -->
+<section id="view-register" class="w sec" hidden>
+  <div class="authc card">
+    <aside class="ap"><b class="apt">Mos xonadosh — bir necha daqiqada</b><ul><li>Talaba yoki uy egasi sifatida</li><li>Bepul ro‘yxatdan o‘tish</li><li>Ma’lumotlaringiz himoyalangan</li></ul></aside>
+    <div class="af">
+      <h2>Ro‘yxatdan o‘tish</h2>
+      <form id="reg-form" class="fcol" novalidate>
+        <fieldset class="roles"><legend>Siz kimsiz?</legend>
+          <label class="rc"><input type="radio" name="role" value="student" checked><span><b>Talaba</b><small>Uy va xonadosh qidiraman</small></span></label>
+          <label class="rc"><input type="radio" name="role" value="landlord"><span><b>Uy egasi</b><small>E’lon joylayman</small></span></label>
+        </fieldset>
+        
+        <label>Ism va familiya<input id="rg-name" autocomplete="name" maxlength="80"></label>
+        
+        <div id="student-only-fields">
+          <label>Universitet / OTM
+            <input id="rg-univ" type="text" placeholder="Masalan: Namangan Davlat Universiteti" maxlength="100">
+          </label>
+          <div class="row" style="gap: 12px; margin-bottom: 12px;">
+            <label style="flex: 1;">Fakultet
+              <input id="rg-fac" type="text" placeholder="Masalan: Informatika" maxlength="80">
+            </label>
+            <label style="flex: 1;">Kurs
+              <select id="rg-course">
+                <option value="">Tanlang</option>
+                <option value="1">1-kurs</option>
+                <option value="2">2-kurs</option>
+                <option value="3">3-kurs</option>
+                <option value="4">4-kurs</option>
+                <option value="Magistratura">Magistratura</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        
+        <label>Email<input id="rg-email" type="email" autocomplete="email" placeholder="ism@gmail.com"></label>
+        <label>Telefon (ixtiyoriy)<input id="rg-phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="20"></label>
+        <label>Parol (kamida 6 belgi)<span class="pw"><input id="rg-pass" type="password" autocomplete="new-password"><button class="eye" type="button" data-eye="rg-pass" aria-label="Parolni ko‘rsatish">Ko‘rish</button></span></label>
+        <label>Parolni takrorlang<input id="rg-pass2" type="password" autocomplete="new-password"></label>
+        <label class="ck"><input id="rg-agree" type="checkbox"> Foydalanish shartlariga roziman</label>
+        <div class="err" id="rg-err" role="alert"></div>
+        <button class="btn" id="rg-submit" type="submit">Ro‘yxatdan o‘tish</button>
+        <div class="alt"><span>Akkauntingiz bormi? <a href="#kirish">Kirish</a></span></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. PAROLNI TIKLASH ===== -->
+<section id="view-forgot" class="w sec" hidden>
+  <div class="authc card one"><div class="af">
+    <h2>Parolni tiklash</h2><p class="mu">Emailingizni kiriting, parolni yangilash havolasini yuboramiz.</p>
+    <form id="fg-form" class="fcol" novalidate>
+      <label>Email<input id="fg-email" type="email" autocomplete="email"></label>
+      <div class="err" id="fg-err" role="alert"></div>
+      <button class="btn" id="fg-submit" type="submit">Havola yuborish</button>
+      <div class="alt"><a href="#kirish">Kirishga qaytish</a></div>
+    </form>
+  </div></div>
+</section>
+
+<!-- ===== 7. YANGI PAROL ===== -->
+<section id="view-reset" class="w sec" hidden>
+  <div class="authc card one"><div class="af">
+    <h2>Yangi parol</h2>
+    <form id="rs-form" class="fcol" novalidate>
+      <label>Yangi parol<input id="rs-pass" type="password" autocomplete="new-password"></label>
+      <label>Takrorlang<input id="rs-pass2" type="password" autocomplete="new-password"></label>
+      <div class="err" id="rs-err" role="alert"></div>
+      <button class="btn" id="rs-submit" type="submit">Saqlash</button>
+    </form>
+  </div></div>
+</section>
+
+<!-- ===== 8. TALABA KABINETI ===== -->
+<section id="view-student" class="w sec" hidden>
+  <h2 id="s-hello" class="hello">Talaba kabineti</h2>
+ <div class="tabs" role="tablist">
+  <button class="tab" data-tab="uylar" type="button">Uylar va xarita</button>
+  <button class="tab" data-tab="test" type="button">Moslik testi</button>
+  <button class="tab" data-tab="jamoa" type="button">Mening jamoam</button>
+  <button class="tab" data-tab="xabar" type="button">Xabarlar</button>
+  <button class="tab" data-tab="profil" type="button">Profil</button>
+  <button class="tab" data-tab="checklist" type="button">Tekshirish ro'yxati</button>
+</div>
+  <div data-panel="uylar">
+    <div class="bar">
+      <label>Tuman<select id="s-d"></select>
+      </label>
+      <label>Narx (gacha, so‘m)<input id="s-p" type="number" min="0" step="100000" placeholder="Cheklovsiz"></label>
+      <label>Xonadosh kerak<select id="s-s"><option value="0">Farqi yo‘q</option><option value="1">1 kishi</option><option value="2">2 kishi</option><option value="3">3 kishi</option></select></label>
+              <label>Xonalar
+          <select id="s-r">
+            <option value="">Barchasi</option>
+            <option value="1">1 xonali</option>
+            <option value="2">2 xonali</option>
+            <option value="3">3 xonali</option>
+            <option value="4">4+ xonali</option>
+          </select>
+        </label>
+      <label>Saralash<select id="s-o"><option value="p">Arzonroq avval</option><option value="u">Yaqinroq avval</option></select></label>
+      <label class="ck"><input id="s-f" type="checkbox"> Faqat saqlanganlar</label>
+    </div>
+    <p id="s-cnt" class="mu" aria-live="polite"></p>
+   <div class="split"><div class="list" id="s-list"></div><div id="s-map" class="map"></div></div>
+  </div>
+<div data-panel="test"><p class="mu">Turmush tarzi anketasini to‘ldiring, mos xonadoshlar foizda ko‘rsatiladi.</p>
+    <form id="s-quiz" class="card nr"></form><div id="s-match" class="g3"></div></div>
+  <div data-panel="xabar"><div id="s-inbox" class="list nr"></div></div>
+  <div data-panel="profil"><div id="s-prof"></div></div>
+  <div data-panel="checklist" id="s-check" hidden></div>
+  <div data-panel="jamoa" id="s-squads" hidden></div>
+</section>
+
+<!-- ===== 9. UY EGASI KABINETI ===== -->
+<section id="view-landlord" class="w sec" hidden>
+  <h2 id="l-hello" class="hello">Uy egasi kabineti</h2>
+  <div class="tabs" role="tablist"><button class="tab" data-tab="elonlar" type="button">Mening e’lonlarim</button><button class="tab" data-tab="yangi" type="button">Yangi e’lon</button><button class="tab" data-tab="xabar" type="button">Xabarlar</button><button class="tab" data-tab="profil" type="button">Profil</button></div>
+  <div data-panel="elonlar"><div id="l-stats" class="g3 stats"></div><div id="l-list" class="list"></div></div>
+  <div data-panel="yangi">
+    <form id="l-form" class="card nr fcol" novalidate>
+      <b id="l-title">Yangi e’lon</b><input id="l-id" type="hidden">
+      <label>Sarlavha<input id="l-t" maxlength="120" placeholder="Masalan: 2 xonali kvartira"></label>
+      <label>Tuman<select id="l-d"></select></label>
+      <label>Narx (so‘m / oy, bir kishiga)<input id="l-p" type="number" min="1"></label>
+      <label>Nechta xonadosh kerak<select id="l-s"><option>1</option><option>2</option><option>3</option></select></label>
+            <label>Xonalar soni
+        <input id="l-r" type="number" min="1" max="10" value="1" required>
+      </label>
+      <label>Universitetgacha (daqiqa)<input id="l-u" type="number" min="0"></label>
+      <label>Qulayliklar<input id="l-g" maxlength="200" placeholder="Internet, mebel, konditsioner"></label>
+      <label>Rasmlar (6 tagacha, har biri 3 MB gacha)<input id="l-f" type="file" accept="image/*" multiple></label>
+      <div id="l-prev" class="prev"></div>
+      <div class="err" id="l-err" role="alert"></div>
+      <div class="row"><button class="btn" id="l-save" type="submit">Saqlash</button><button class="btn o" id="l-cancel" type="button">Bekor qilish</button></div>
+    </form>
+  </div>
+  <div data-panel="xabar"><div id="l-inbox" class="list nr"></div></div>
+  <div data-panel="profil"><div id="l-prof"></div></div>
+</section>
+
+<!-- ===== 10. ADMIN PANEL ===== -->
+<section id="view-admin" class="w sec" hidden>
+  <h2 id="a-hello" class="hello">Admin panel</h2>
+  <div class="tabs" role="tablist"><button class="tab" data-tab="stat" type="button">Statistika</button><button class="tab" data-tab="users" type="button">Foydalanuvchilar</button><button class="tab" data-tab="listings" type="button">E’lonlar</button><button class="tab" data-tab="reviews" type="button">Sharhlar</button></div>
+  <div data-panel="stat"><div id="a-stats" class="g3 stats"></div></div>
+  <div data-panel="users">
+    <div class="bar"><label>Qidirish<input id="a-uq" placeholder="Ism yoki telefon"></label>
+      <label>Rol<select id="a-ur"><option value="">Barchasi</option><option value="student">Talaba</option><option value="landlord">Uy egasi</option><option value="admin">Admin</option></select></label></div>
+    <div class="tw" id="a-ut"></div>
+  </div>
+  <div data-panel="listings"><div class="tw" id="a-lt"></div></div>
+  <div data-panel="reviews"><div class="tw" id="a-rt"></div></div>
+</section>
+</main>
+
+<footer class="ft"><div class="w fti"><div><a class="logo" href="#bosh"><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f3e1.svg" type="image/svg+xml" alt="" width="36" height="36">CoLiving</a><p class="mu sm">Talabalar uchun xonadosh va uy-joy platformasi.</p></div><p class="mu sm">Kurs ishi · 2026</p></div></footer>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+
+<!-- Tashqi kutubxonalar -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Bizning fayllar (tartibi muhim) -->
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/student.js"></script>
+<script src="js/landlord.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/main.js"></script>
+<script src="js/site.js"></script>
+</body></html>

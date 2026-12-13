@@ -1,0 +1,23 @@
+.authc{max-width:900px;margin:0 auto;padding:0;display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}
+@media(max-width:760px){.authc{grid-template-columns:1fr}.ap{display:none}}
+.ap{background:linear-gradient(145deg,var(--ac),var(--ac2));color:#fff;padding:40px 32px;display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative;overflow:hidden}
+.ap::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12);bottom:-90px;right:-70px;animation:float 9s ease-in-out infinite}
+.apt{font-size:26px;line-height:1.2;position:relative}.ap ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;position:relative}
+.ap li{padding-left:30px;position:relative;font-weight:600}.ap li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:13px}
+.af{padding:36px 32px}.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.err{color:#B91C1C;font-size:14px;min-height:20px;font-weight:600}.err:not(:empty){animation:shake .4s}
+:root[data-theme="dark"] .err{color:#FCA5A5}
+.pw{position:relative;display:block}.pw input{padding-right:84px}.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--acs);color:var(--ac);border-radius:10px;padding:6px 10px;min-height:34px;font-size:12px;font-weight:700;cursor:pointer;transition:transform .2s}.eye:active{transform:translateY(-50%) scale(.92)}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ---- v2: alohida kirish / ro‘yxat oynalari ---- */
+.af h2{margin-bottom:18px}.authc.one{max-width:460px;grid-template-columns:1fr}.authc.one .af{padding:36px 32px}
+.alt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mu)}
+.roles{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.roles legend{font-size:13px;font-weight:600;color:var(--mu);margin-bottom:6px;padding:0}
+.rc{position:relative;flex:none}.rc input{position:absolute;opacity:0;width:1px;min-height:0}
+.rc span{display:flex;flex-direction:column;padding:12px 14px;border:1.5px solid var(--bd);border-radius:16px;cursor:pointer;background:var(--bg);transition:border-color .25s,background .25s,transform .25s var(--e),box-shadow .25s}
+.rc span:hover{border-color:var(--ac);transform:translateY(-2px)}
+.rc input:checked+span{border-color:var(--ac);background:var(--acs);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.rc input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.rc b{color:var(--tx);font-size:15px}.rc small{color:var(--mu);font-weight:500;font-size:12.5px}
